@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز الجمال المتكامل | برمجة حسناء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff4d8d;
+            --soft-pink: #fff0f3;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background: var(--white); color: #333; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* الأنميشن اللي بيخلي الحاجة تظهر وهي نازلة */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* الهيدر */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(255, 240, 243, 0.5), rgba(255, 240, 243, 0.5)), 
+                        url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1500');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+        }
+
+        header h1 { font-size: 4rem; color: var(--pink); margin-bottom: 20px; animation: fadeIn 1.5s; }
+        .btn-scroll {
+            background: var(--pink); color: white; padding: 15px 40px; border-radius: 50px;
+            text-decoration: none; font-weight: bold; font-size: 1.2rem; transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(255, 77, 141, 0.3);
+        }
+
+        /* أقسام الصفحة الطويلة */
+        section { padding: 100px 10%; text-align: center; }
+        .pink-section { background-color: var(--soft-pink); border-radius: 100px 0 100px 0; }
+
+        h2 { font-size: 2.8rem; color: var(--pink); margin-bottom: 40px; }
+
+        /* قسم المميزات */
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .f-card { background: white; padding: 40px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+        /* قسم "كل ضغطة بتظهر حاجة" - التفاعل */
+        .interactive-box {
+            background: white; padding: 50px; border-radius: 40px; margin-top: 40px;
+            border: 2px dashed var(--pink);
+        }
+        .hidden-content { display: none; margin-top: 30px; animation: slideDown 0.5s ease; }
+
+        /* معرض الصور */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .gallery img { width: 100%; border-radius: 15px; transition: 0.3s; cursor: pointer; }
+        .gallery img:hover { transform: scale(1.05); }
+
+        footer { background: #222; color: white; padding: 60px; text-align: center; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>جمالكِ يستحق الاحترافية</h1>
+        <p style="font-size: 1.5rem; margin-bottom: 30px;">انزلي لأسفل لاكتشاف عالمنا الخاص</p>
+        <a href="#about" class="btn-scroll">ابدئي الرحلة ↡</a>
+    </header>
+
+    <section id="about" class="reveal">
+        <h2>لماذا نختلف عن الآخرين؟</h2>
+        <div class="features">
+            <div class="f-card"><h3>تعقيم كامل</h3><p>سلامتك هي أولويتنا القصوى في كل جلسة.</p></div>
+            <div class="f-card"><h3>أحدث أجهزة العالم</h3><p>نمتلك حصرياً أجهزة ليزر كانديلا 2025.</p></div>
+            <div class="f-card"><h3>فريق طبي</h3><p>خبراء تجميل بشهادات عالمية وخبرة سنين.</p></div>
+        </div>
+    </section>
+
+    <section class="pink-section reveal">
+        <h2>اكتشفي أسرارنا</h2>
+        <p>اضغطي على الأزرار بالأسفل لتكتشفي ما نقدمه لكِ:</p>
+        
+        <div class="interactive-box">
+            <button onclick="revealInfo('info1')" class="btn-scroll" style="margin: 10px;">سر النضارة ✨</button>
+            <button onclick="revealInfo('info2')" class="btn-scroll" style="margin: 10px; background: #555;">علاجات الشعر 💇‍♀️</button>
+            
+            <div id="info1" class="hidden-content">
+                <h3>تقنية الهيدرافيشل 7 مراحل</h3>
+                <p>نستخدم 7 مراحل كاملة لتنظيف وتقشير وترطيب البشرة بعمق لا مثيل له.</p>
+            </div>
+            <div id="info2" class="hidden-content">
+                <h3>ترميم الشعر بالبلازما</h3>
+                <p>جلسات طبية مكثفة تعيد الحيوية لشعرك المجهد من الجلسة الأولى.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <h2>جولة داخل المركز</h2>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?q=80&w=400">
+            <img src="https://images.unsplash.com/photo-1527799822340-474058a67bb0?q=80&w=400">
+            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=400">
+            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=400">
+        </div>
+    </section>
+
+    <section class="pink-section reveal" style="border-radius: 0;">
+        <h2>احجزي مكانكِ في عالم الرقي</h2>
+        <p style="font-size: 1.3rem;">نحن بانتظارك في فرعنا الجديد بالتجمع الخامس</p>
+        <br>
+        <a href="#" class="btn-scroll">تواصلِ عبر واتساب الآن</a>
+    </section>
+
+    <footer>
+        <h2 style="color: var(--pink);">BEAUTY HASNAA</h2>
+        <p>تصميم مبرمجة المواجهات: حسناء</p>
+        <p>هذا الموقع الطويل مبرمج بـ HTML/CSS/JS ليناسب كبرى مراكز التجميل</p>
+        <p style="margin-top: 20px; border-top: 1px solid #444; padding-top: 10px;">لطلب موقعك الخاص، تواصلِ معي عبر خمسات</p>
+    </footer>
+
+    <script>
+        // كود ظهور الأقسام عند السكرول
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var revealTop = reveals[i].getBoundingClientRect().top;
+                var revealPoint = 150;
+                if (revealTop < windowHeight - revealPoint) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        // كود إظهار المعلومات عند الضغط
+        function revealInfo(id) {
+            // إخفاء الكل أولاً
+            document.querySelectorAll('.hidden-content').forEach(el => el.style.display = 'none');
+            // إظهار المطلوب
+            document.getElementById(id).style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+
